@@ -1,0 +1,7 @@
+tasks/
+.taste-skill/
+shots/
+node_modules/
+mockups/
+.ruff_cache/
+graphify-out/
