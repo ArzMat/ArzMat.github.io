@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ArzMat: open-source apps and agent tools</title>
-<meta name="description" content="Huebeat, Kartdash and Memory Tools: three MIT-licensed projects for Windows, Android and coding agents, with their code on GitHub.">
+<title>ArzMat: open-source apps, agent tools and AI studies</title>
+<meta name="description" content="Huebeat, Kartdash, Memory Tools and AI Studies: MIT-licensed projects for Windows, Android, coding agents and AI models, with their code on GitHub.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ArzMat: open-source apps and agent tools">
-<meta property="og:description" content="Music sync for Hue lights, telemetry for rental go-karts and a shared memory for coding agents.">
+<meta property="og:title" content="ArzMat: open-source apps, agent tools and AI studies">
+<meta property="og:description" content="Music sync for Hue lights, telemetry for rental go-karts, a shared memory for coding agents and tests on AI models.">
 <meta property="og:image" content="https://arzmat.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -65,7 +65,7 @@
     .closing__cta .btn--xl { font-size: 18px; padding-inline: var(--s-5); }
   }
 
-  /* hero: the three projects on the right half; the one named by the live word is lit */
+  /* hero: the projects on the right half; the one named by the live word is lit */
   .hero-projects { list-style: none; margin: 0; padding: 0; display: grid; }
   .hp { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: center;
         padding: var(--s-4); border-top: 1px solid var(--line); border-radius: 0; color: var(--ink); text-decoration: none; }
@@ -95,7 +95,7 @@
     @media (max-width: 1439px) { .hero--word .hero__in > h1 { font-size: min(var(--ly-h1-word), 9.4vw); } }
     .hero--word .hero__foot { display: contents; }
     .hero--word .hero__foot > .span-6 { grid-column: 1 / 8; grid-row: 2; margin-top: var(--s-8); }
-    .hero-projects { grid-column: 9 / -1; grid-row: 1 / 3; align-self: stretch; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+    .hero-projects { grid-column: 9 / -1; grid-row: 1 / 3; align-self: stretch; grid-template-rows: repeat(4, minmax(0, 1fr)); }
     .hero-projects > li { display: grid; }
     .hp { padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5); grid-template-columns: 56px minmax(0, 1fr); row-gap: 4px; align-content: center; }
     .hp__icon { width: 56px; height: 56px; border-radius: 13px; grid-column: 1; grid-row: 1 / span 2; }
@@ -107,7 +107,7 @@
   @media (max-width: 1023px) { .hero-projects { margin-top: var(--s-7); } }
   @media (max-width: 639px) {
     .hero-projects { margin-top: var(--s-5); }
-    .hp { grid-template-columns: 40px minmax(0, 1fr); padding: var(--s-2) 0; column-gap: var(--s-3); row-gap: 0; }
+    .hp { grid-template-columns: 40px minmax(0, 1fr); padding: 6px 0; column-gap: var(--s-3); row-gap: 0; }
     /* rows on the page margin: the live project shows in its name, not a lit box */
     .hp.is-live { background: none; box-shadow: none; }
     .hp.is-live .hp__name { color: var(--accent); }
@@ -169,6 +169,42 @@
   #memory .card { display: flex; flex-direction: column; }
   #memory .card > .panel { flex: none; min-height: 340px; }
 
+  /* AI Studies: the finding on the left (the same prompt, two runs), the count for each model on the right */
+  #studies .st-cards { margin-top: var(--s-7); row-gap: var(--s-7); }
+  #studies .st-cards > .card { display: flex; flex-direction: column; }
+  .st-view { flex: 1 1 auto; margin-top: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-bg); box-shadow: 0 0 0 1px var(--line); }
+  .st-runs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); height: 100%; }
+  .st-run { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; row-gap: var(--s-4); min-width: 0; }
+  .st-run p { margin: 0; }
+  .st-run__name { font-size: var(--t-body); font-weight: 600; }
+  .st-tokens { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .st-tokens > i, .st-group > b { font: 500 12px/1 var(--font-mono); display: grid; place-items: center; border-radius: 6px; background: #d4d6d9; color: #18191b; }
+  .st-tokens > i { aspect-ratio: 1; }
+  .st-tokens > .is-a { background: #55585d; color: #eff0f1; }
+  :is(.st-tokens, .st-group) > .is-b { background: var(--accent); color: var(--accent-ink); }
+  .st-group { align-self: start; display: grid; gap: 6px; padding: 10px; border-radius: var(--r-md); background: var(--p-surface); box-shadow: 0 0 0 1px var(--line); }
+  .st-group > b { height: 32px; }
+  .st-out { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); font: 500 24px/1.2 var(--font-mono); letter-spacing: -0.02em; }
+  .st-out > span { font-size: 14px; color: var(--muted); }
+  .st-out.is-b { color: var(--accent); }
+  .st-table { width: 100%; height: 100%; border-collapse: collapse; }
+  .st-table :is(th, td) { padding: var(--s-3) 0; border-top: 1px solid var(--line); vertical-align: middle; }
+  .st-table tbody > tr:first-child > * { border-top: 0; }
+  .st-table th { text-align: left; font-weight: 400; font-size: var(--t-lead); }
+  .st-table th > span { display: block; font-size: var(--t-small); color: var(--muted); }
+  .st-table td { text-align: right; font-family: var(--font-display); font-size: 40px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .st-table .is-control td { color: var(--muted); }
+  @media (min-width: 1024px) { #studies .st-cards > .card { grid-column: span 6; } }
+  @media (max-width: 1023px) { #studies .st-cards > .card { grid-column: 1 / -1; } }
+  @media (max-width: 639px) {
+    .st-view { padding: var(--s-4); }
+    .st-runs { column-gap: var(--s-4); }
+    .st-tokens { gap: 3px; }
+    .st-tokens > i { font-size: 0; border-radius: 4px; }
+    .st-out { font-size: 19px; }
+    .st-table td { font-size: 34px; }
+  }
+
   /* figures: one number a row, set as large as the names, its sentence beside it */
   .fig-list { list-style: none; margin: 0; padding: 0; }
   .fig-list > li { align-items: center; padding-block: var(--s-4); border-top: 1px solid var(--line); }
@@ -204,10 +240,10 @@
     #huebeat .ch-row > .frame { min-height: 360px; }
   }
   @media (min-width: 640px) and (max-width: 1023px) {
-    /* hero on a tablet: the headline at the top, the three projects share what the screen leaves under the buttons */
+    /* hero on a tablet: the headline at the top, the projects share what the screen leaves under the buttons */
     .hero--word .hero__in { justify-content: flex-start; }
     .hero--word .hero__foot { flex: 1 1 auto; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; }
-    .hero-projects { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+    .hero-projects { grid-template-rows: repeat(4, minmax(0, 1fr)); }
     .hero-projects > li { display: grid; }
     .hp { grid-template-columns: 56px minmax(0, 1fr); row-gap: 4px; align-content: center; padding: var(--s-3) var(--s-5); }
     .hp__icon { width: 56px; height: 56px; border-radius: 13px; }
@@ -310,12 +346,12 @@
 </style>
 </head>
 <body>
-<!-- type: software (a developer's open-source projects: two apps and a developer tool)
+<!-- type: software (a developer's open-source projects: two apps, a developer tool and a set of AI studies)
      deal (mockup 5, layout v5b "chapters"): hero word, nav nav-mega, footer footer-dark, close close-type, rhythm surface-pairs
            (#kartdash on .ground-surface), buttons solid, mark wordmark, palette graphite-safety-orange, type bricolage
      ground: halo behind the hero's headline (the page's one effect, CSS only)
      moments: counter-rolls in #numbers
-     screens at 1440: hero 1, huebeat 2 (g2), kartdash 2 (g2, surface band), memory 1, numbers 1, footer.closing 1
+     screens at 1440: hero 1, huebeat 2 (g2), kartdash 2 (g2, surface band), memory 1, studies 1 (surface band), numbers 1, footer.closing 1
      chapters: each project's name set as large as the hero's headline; the words alternate sides
      (Huebeat right of the name, Kartdash left of it, Memory Tools under it) -->
 
@@ -328,8 +364,8 @@
         <a class="nav__link" href="#huebeat">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <div class="menu-col span-3"><p class="t-label">Projects</p><a href="#huebeat">Huebeat<span>Hue lights synced to music</span></a><a href="#kartdash">Kartdash<span>Lap timing for rental karts</span></a><a href="#memory">Memory Tools<span>One memory for coding agents</span></a></div>
-            <div class="menu-col span-3"><p class="t-label">Source code</p><a href="https://github.com/ArzMat/Huebeat">Huebeat repository<span>Python, MIT license</span></a><a href="https://github.com/ArzMat/Kartdash">Kartdash repository<span>Kotlin and Python, MIT license</span></a><a href="https://github.com/ArzMat/MemoryTools">Memory Tools repository<span>Python, MIT license</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">Projects</p><a href="#huebeat">Huebeat<span>Hue lights synced to music</span></a><a href="#kartdash">Kartdash<span>Lap timing for rental karts</span></a><a href="#memory">Memory Tools<span>One memory for coding agents</span></a><a href="#studies">AI Studies<span>Small tests on AI models</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">Source code</p><a href="https://github.com/ArzMat/Huebeat">Huebeat repository<span>Python, MIT license</span></a><a href="https://github.com/ArzMat/Kartdash">Kartdash repository<span>Kotlin and Python, MIT license</span></a><a href="https://github.com/ArzMat/MemoryTools">Memory Tools repository<span>Python, MIT license</span></a><a href="https://github.com/ArzMat/ai-studies">AI Studies repository<span>Python, MIT license</span></a></div>
             <a class="menu-card span-3 start-10" href="#kartdash">
               <div class="panel"><img class="frame__img" src="img/dashboard-800.webp" alt="The Kartdash dashboard mid-session" width="800" height="353" loading="lazy"></div>
               <span class="t-card">Kartdash dashboard</span>
@@ -352,16 +388,17 @@
 <main id="top">
   <section class="hero hero--word bg-halo" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
-      <h1 id="hero-h" data-ly-letters="wght">Open-source code for <span class="ly-word" data-ly-word='["karts.","agents."]'>lights.</span></h1>
+      <h1 id="hero-h" data-ly-letters="wght">Open-source code for <span class="ly-word" data-ly-word='["karts.","agents.","LLMs."]'>lights.</span></h1>
       <div class="grid hero__foot">
         <div class="span-6">
-          <p class="hero__lead">Three MIT-licensed projects by ArzMat: on Windows, Huebeat syncs Philips Hue lights to music; on Android, Kartdash times rental go-karts; Memory Tools gives coding agents one shared memory.</p>
-          <div class="btn-row"><a class="btn btn--primary" href="https://github.com/ArzMat">See the code on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#huebeat">See the three projects</a></div>
+          <p class="hero__lead">MIT-licensed projects by ArzMat: apps for Windows and Android, a memory for coding agents and tests on AI models.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="https://github.com/ArzMat">See the code on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#huebeat">See the projects</a></div>
         </div>
-        <ul class="hero-projects span-5 start-8" aria-label="The three projects">
+        <ul class="hero-projects span-5 start-8" aria-label="The projects">
           <li><a class="hp" href="#huebeat" data-project="lights."><img class="hp__icon" src="img/huebeat-icon.webp" alt="" width="48" height="48"><span class="hp__text"><span class="hp__name">Huebeat</span><span class="hp__line">Hue lights synced to music</span></span><span class="hp__os">Windows</span></a></li>
           <li><a class="hp" href="#kartdash" data-project="karts."><img class="hp__icon" src="img/kartdash-icon.svg" alt="" width="48" height="48"><span class="hp__text"><span class="hp__name">Kartdash</span><span class="hp__line">Lap timing for rental karts</span></span><span class="hp__os">Android</span></a></li>
           <li><a class="hp" href="#memory" data-project="agents."><img class="hp__icon" src="img/memory-tools-icon.svg" alt="" width="48" height="48"><span class="hp__text"><span class="hp__name">Memory Tools</span><span class="hp__line">One memory for coding agents</span></span><span class="hp__os">Claude Code, Codex</span></a></li>
+          <li><a class="hp" href="#studies" data-project="LLMs."><img class="hp__icon" src="img/ai-studies-icon.svg" alt="" width="48" height="48"><span class="hp__text"><span class="hp__name">AI Studies</span><span class="hp__line">Small tests on AI models</span></span><span class="hp__os">Python, PyTorch</span></a></li>
         </ul>
       </div>
     </div></div>
@@ -491,6 +528,46 @@
     </div>
   </section>
 
+  <section class="section ground-surface" id="studies" aria-labelledby="studies-h">
+    <div class="wrap">
+      <div class="grid ch-head">
+        <h2 class="ch-title" id="studies-h"><span class="ch-name">AI Studies<span class="sr-only">,</span></span> <span class="ch-tail">small tests on how models behave</span></h2>
+        <div class="ch-aside">
+          <p class="t-lead">Each study asks one question about AI models and publishes the answer with its code and results.</p>
+          <p><a class="link" href="https://github.com/ArzMat/ai-studies">Read the AI Studies code</a></p>
+        </div>
+      </div>
+      <div class="grid st-cards">
+        <article class="card card--row card--open m-nolift">
+          <h3>First AI study: later tokens change earlier results</h3>
+          <p>In a mixture-of-experts model, the tokens after a prompt can change how an earlier output is rounded.</p>
+          <div class="st-view" role="img" aria-label="Two runs with the same five prompt tokens and different later tokens. In the first run one expert receives three rows and the output for P2 is 0.41797. In the second it receives five rows and the output for P2 is 0.41992.">
+            <div class="st-runs" aria-hidden="true">
+              <div class="st-run"><p class="st-run__name">First run</p><div class="st-tokens"><i>P1</i><i>P2</i><i>P3</i><i>P4</i><i>P5</i><i class="is-a">A1</i><i class="is-a">A2</i></div><div class="st-group"><b>P2</b><b>P3</b><b>P5</b></div><p class="st-out"><span>P2</span>0.41797</p></div>
+              <div class="st-run"><p class="st-run__name">Second run</p><div class="st-tokens"><i>P1</i><i>P2</i><i>P3</i><i>P4</i><i>P5</i><i class="is-b">B1</i><i class="is-b">B2</i></div><div class="st-group"><b>P2</b><b>P3</b><b>P5</b><b class="is-b">B1</b><b class="is-b">B2</b></div><p class="st-out is-b"><span>P2</span>0.41992</p></div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open m-nolift">
+          <h3>AI models tested, with the results that changed</h3>
+          <p>240 comparisons for each model. Only the four tokens after the prompt differ.</p>
+          <div class="st-view">
+            <table class="st-table">
+              <thead class="sr-only"><tr><th scope="col">Model</th><th scope="col">Results changed out of 240</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Granite 3.1 3B</th><td>240</td></tr>
+                <tr><th scope="row">OLMoE 7B</th><td>240</td></tr>
+                <tr><th scope="row">gpt-oss-20b</th><td>235</td></tr>
+                <tr><th scope="row">Qwen4 35B</th><td>240</td></tr>
+                <tr class="is-control"><th scope="row">Qwen3 0.6B <span>without experts</span></th><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="numbers" aria-labelledby="numbers-h">
     <div class="wrap">
       <div class="section-head">
@@ -510,7 +587,7 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">All three projects are on GitHub</h2>
+        <h2 id="close-h">Every project here is on GitHub</h2>
         <p>MIT licensed, each with its source, its build steps and its issues.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/ArzMat">See the code on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -519,10 +596,10 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo footer__mark" href="#top">ArzMat</a>
-          <p class="footer__lede">Open-source apps and agent tools, in Python and Kotlin.</p>
+          <p class="footer__lede">Open-source apps, agent tools and AI studies, in Python and Kotlin.</p>
         </div>
-        <div class="span-2 start-9 footer__col"><h3>Projects</h3><ul><li><a href="#huebeat">Huebeat</a></li><li><a href="#kartdash">Kartdash</a></li><li><a href="#memory">Memory Tools</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/ArzMat/Huebeat">Huebeat repository</a></li><li><a href="https://github.com/ArzMat/Kartdash">Kartdash repository</a></li><li><a href="https://github.com/ArzMat/MemoryTools">Memory Tools repository</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Projects</h3><ul><li><a href="#huebeat">Huebeat</a></li><li><a href="#kartdash">Kartdash</a></li><li><a href="#memory">Memory Tools</a></li><li><a href="#studies">AI Studies</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/ArzMat/Huebeat">Huebeat repository</a></li><li><a href="https://github.com/ArzMat/Kartdash">Kartdash repository</a></li><li><a href="https://github.com/ArzMat/MemoryTools">Memory Tools repository</a></li><li><a href="https://github.com/ArzMat/ai-studies">AI Studies repository</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 ArzMat</span>

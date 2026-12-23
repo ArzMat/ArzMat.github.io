@@ -1,15 +1,15 @@
 # arzmat.github.io
 
 The homepage at <https://arzmat.github.io>: one static page that presents
-[Huebeat](https://github.com/ArzMat/Huebeat), [Kartdash](https://github.com/ArzMat/Kartdash)
-and [Memory Tools](https://github.com/ArzMat/MemoryTools).
+[Huebeat](https://github.com/ArzMat/Huebeat), [Kartdash](https://github.com/ArzMat/Kartdash),
+[Memory Tools](https://github.com/ArzMat/MemoryTools) and [AI Studies](https://github.com/ArzMat/ai-studies).
 
 Plain HTML, CSS and JavaScript, no build step: GitHub Pages serves the repository root.
 
 ## Files
 
 - `index.html`: the page, with its own styles in the head.
-- `img/`: screenshots from the three repositories (sample data), as WebP.
+- `img/`: project icons and screenshots from the repositories (sample data, as WebP).
 - `assets/`: the parts of the [taste-skill](https://github.com/Leonxlnx/taste-skill) kit the page
   uses (layout, motion, diagrams, a terminal fragment, the number moment), MIT licensed:
   see `assets/LICENSE-taste-skill.txt`.
